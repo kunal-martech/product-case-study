@@ -2,7 +2,7 @@
 
 **How I found a problem agencies couldn't see, shipped a tool that solves it, and used three rounds of user-style review to decide what to fix first.**
 
-Kunal Yadav · Mumbai · [Live product on GitHub](https://github.com/kawakicodes/ai-search-visibility-auditor) · November 2026
+Kunal Yadav · Mumbai · [Live product on GitHub](https://github.com/kunal-martech/ai-search-visibility-auditor) · November 2026
 
 ---
 

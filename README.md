@@ -1,8 +1,8 @@
 # Product Case Study: AI Search Visibility Auditor
 
-**How I found a problem agencies couldn't see, shipped a tool that solves it, and used three rounds of user-style review to decide what to fix first.**
+**How I found a problem agencies couldn't see, shipped a tool that solves it, and used two review rounds, each from three viewpoints, to decide what to fix first.**
 
-Kunal Yadav · Mumbai · [Live product on GitHub](https://github.com/kunal-martech/ai-search-visibility-auditor) · November 2026
+Kunal Yadav · Mumbai · [Source code on GitHub](https://github.com/kunal-martech/ai-search-visibility-auditor) · November 2026
 
 ---
 
@@ -70,7 +70,7 @@ I had no budget for formal research, so I used two sources of evidence.
 |---|---|---|
 | **v1** (day 1) | 24 checks, scores, lead ranking, pitch email, daily monitor | Prove the core idea on real client sites quickly |
 | **v2** | Rebuilt checks to vendor documentation, crawler roles, live crawler test, security, plain-language errors | Version 1 gave wrong answers; trust comes before features |
-| **v2.1** | Closed every critical and high finding from the second review; 48 tests | Ship-quality bar |
+| **v2.1** | Closed every critical and high finding from the second review; 49 tests | Ship-quality bar |
 | **v2.1 + API** | Local API so an n8n workflow can run it daily and email alerts | Fit into tools the agency already uses |
 
 **Cut or deferred, on purpose:**

@@ -6,7 +6,7 @@
 
 | Period | Value | Evidence |
 |---|---|---|
-| First week of monitoring | 2 | Two client sites refusing Perplexity's crawler; confirmed by hand 3 out of 3 times |
+| First week of monitoring | 2 | Two client sites refusing Perplexity's crawler; both confirmed by hand |
 
 ## Input metrics (what drives the north star)
 

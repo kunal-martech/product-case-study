@@ -25,7 +25,7 @@
 | False alarms | Alert fatigue | 0 in the 3 runs since response time was removed from alerts |
 | Unreadable pages scored | A wrong score is worse than no score | 0: refused by design and covered by tests |
 | Open critical/high defects | Release bar | 0 at v2.1 |
-| Automated tests | Protects fixed behaviour | 49 |
+| Automated tests | Protects fixed behaviour | 54 today (49 at v2.1) |
 
 ## Business metrics (next)
 

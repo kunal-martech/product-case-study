@@ -19,8 +19,14 @@ Kunal Yadav · Mumbai · [Source code on GitHub](https://github.com/kunal-martec
 
 - **Caught 2 client websites silently blocking Perplexity's AI crawler** within the first week of monitoring 16 client sites, by adding a live "knock on the door as each crawler" check that I prioritised over a robots.txt-only approach.
 - **Cut a full visibility check of 16 client websites to 18 seconds**, covering 26 scored checks per site, by scoping the product as a single-command, zero-install tool.
-- **Turned about 100 review findings into a release with every critical and high defect closed**, locked in by 49 automated tests, by triaging on "does this give a user a wrong answer?" before anything cosmetic.
+- **Turned about 100 review findings into a release with every critical and high defect closed**, locked in by 49 automated tests (54 today), by triaging on "does this give a user a wrong answer?" before anything cosmetic.
 - **Stopped the product recommending the wrong sales leads**, after version 1 ranked a bot-protection page as the top prospect, by deciding that unreadable pages are refused, never scored.
+
+---
+
+![The tool's results view: five example websites, each with a Google score, an AI-search score and its top issues](docs/overview.png)
+
+*The shipped product. [Source code](https://github.com/kunal-martech/ai-search-visibility-auditor).*
 
 ---
 
@@ -29,7 +35,7 @@ Kunal Yadav · Mumbai · [Source code on GitHub](https://github.com/kunal-martec
 **What I noticed.** Our agency checks client websites by hand: titles, headings, speed. Nobody was checking the new channel clients ask about: *"Why doesn't ChatGPT mention us?"*
 
 **Why now.**
-- AI companies now run separate crawlers for **search** (decides whether a site can appear in answers) and for **training** (no effect on visibility). Blocking the wrong one costs visibility; blocking the right one costs nothing. Most site owners don't know the difference. ([OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/guides/bots))
+- AI companies now run separate crawlers for **search** (decides whether a site can appear in answers) and for **training** (no effect on visibility). Blocking the wrong one costs visibility; blocking the right one costs nothing. Most site owners don't know the difference. ([OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers))
 - Cloudflare changed its default to block AI crawlers in July 2025 ([Cloudflare](https://blog.cloudflare.com/content-independence-day-no-ai-crawl-without-compensation/)). The block happens at the firewall, so the site's rules file still says "allowed". Standard audits read only the rules file and report everything as fine.
 
 **Problem statement.** *An agency marketer looking after many client sites needs to know, every day and without technical knowledge, whether search engines and AI assistants can reach each site, so they can fix problems before the client notices, and use the findings to win new clients.*
@@ -85,7 +91,7 @@ I had no budget for formal research, so I used two sources of evidence.
 
 **Rule 2: protect the user's credibility.** Anything that could end up in a pitch email to a prospect was treated as critical, because the agency's reputation is the real cost.
 
-**Rule 3: evidence over convention.** Where common practice disagreed with official documentation, the documentation won. For example, llms.txt files and FAQ markup were removed from the score after confirming Google does not use them for Search or AI Overviews.
+**Rule 3: evidence over convention.** Where common practice disagreed with official documentation, the documentation won. For example, llms.txt files and FAQ markup were removed from the score after confirming in Google's documentation that it does not use llms.txt for Search and no longer shows FAQ rich results (see Sources).
 
 The full triage and the scored roadmap are in [docs/prioritisation.md](docs/prioritisation.md).
 
@@ -119,7 +125,7 @@ Definitions and targets: [docs/metrics.md](docs/metrics.md).
 
 1. **Validate with 5 agency marketers outside my agency** using the interview guide in [docs/research-plan.md](docs/research-plan.md). Success means 3 of 5 say they would run it weekly.
 2. **Switch on email alerts** (built in n8n, waiting on an email login) and measure how many alerts lead to a fix.
-3. **Test the lead-generation job:** send 20 audit-based pitches and measure replies against our usual cold email.
+3. **Test the lead-generation job:** send 20 audit-based pitches and measure replies against our usual cold email. Full design, metrics and guardrails: [docs/experiment.md](docs/experiment.md).
 4. **Then decide** between a hosted team version and deeper checks, based on which job users value more.
 
 ## 9. What I learned
@@ -130,4 +136,21 @@ Definitions and targets: [docs/metrics.md](docs/metrics.md).
 
 ---
 
-Documents: [Product requirements](docs/prd.md) · [Prioritisation](docs/prioritisation.md) · [Decision log](docs/decision-log.md) · [Metrics](docs/metrics.md) · [Research plan](docs/research-plan.md)
+## Sources
+
+Vendor documentation the product's checks and this case study rely on. All links checked on 23 December 2026.
+
+- OpenAI, [Overview of OpenAI crawlers](https://developers.openai.com/api/docs/bots) (OAI-SearchBot, ChatGPT-User, GPTBot)
+- Anthropic, [Does Anthropic crawl data from the web, and how can site owners block the crawler?](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) (Claude-SearchBot, Claude-User, ClaudeBot)
+- Perplexity, [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) (PerplexityBot, Perplexity-User)
+- Cloudflare, [Content Independence Day: no AI crawl without compensation](https://blog.cloudflare.com/content-independence-day-no-ai-crawl-without-compensation/) (default AI-crawler blocking, July 2025)
+- Google Search Central, [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) (no special files or markup needed; llms.txt not used by Google Search)
+- Google Search Central, [Latest updates: removing the FAQ rich result](https://developers.google.com/search/updates#removing-faq-rich-result) (FAQ rich results no longer shown, announced May 2026)
+
+---
+
+Documents: [Product requirements](docs/prd.md) · [Prioritisation](docs/prioritisation.md) · [Decision log](docs/decision-log.md) · [Metrics](docs/metrics.md) · [Research plan](docs/research-plan.md) · [Experiment plan](docs/experiment.md)
+
+## Licence
+
+This case study (text and images) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Copyright 2026 Kunal Yadav. See [LICENSE](LICENSE). The tool's source code is MIT-licensed in [its own repository](https://github.com/kunal-martech/ai-search-visibility-auditor).

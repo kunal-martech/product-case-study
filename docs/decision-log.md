@@ -21,7 +21,7 @@ Each entry: the decision, the options considered, the evidence, and what was giv
 - **Given up:** some sites can't be audited at all.
 
 ### 4. Remove llms.txt and FAQ markup from the score
-- **Evidence:** Google documents that no special files or markup are needed for AI Overviews, and stopped showing FAQ rich results in 2026.
+- **Evidence:** Google documents that no special files or markup are needed for its AI features ([AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)), and that FAQ rich results are no longer shown in Google Search, announced May 2026 ([Search Central updates](https://developers.google.com/search/updates#removing-faq-rich-result)).
 - **Decision:** shown as information only.
 - **Given up:** a few "easy wins" that other tools still sell.
 

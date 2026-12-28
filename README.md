@@ -12,12 +12,12 @@ Kunal Yadav · Mumbai · [Source code on GitHub](https://github.com/kunal-martec
 |---|---|
 | **Problem** | Marketing agencies can't easily tell whether ChatGPT, Perplexity, Claude and Google's AI answers can read their clients' websites. Since Cloudflare began blocking AI crawlers by default for new sites in July 2025, a site can disappear from AI answers without anyone noticing. |
 | **User** | An agency marketer responsible for many client websites: me, at an agency with 22 clients. |
-| **Product** | A local tool that scores any list of websites for Google and AI-search readiness, explains each fix in plain language, ranks sites as sales leads, and re-checks client sites every day. |
+| **Product** | A local tool that scores any list of websites for Google and AI-search readiness, explains each fix in plain language, ranks sites as sales leads, and is designed to re-check client sites daily (schedule not switched on yet). |
 | **My role** | Product owner end to end: problem framing, scope, prioritisation, acceptance testing and launch. Built with AI coding assistance. |
 
 ### Results
 
-- **Caught 2 client websites silently blocking Perplexity's AI crawler** within the first week of monitoring 16 client sites, by adding a live "knock on the door as each crawler" check that I prioritised over a robots.txt-only approach.
+- **Caught 2 client websites silently blocking Perplexity's AI crawler** by re-running it on 16 client websites six days after a clean check, by adding a live "knock on the door as each crawler" check that I prioritised over a robots.txt-only approach.
 - **Cut a full visibility check of 16 client websites to 18 seconds**, covering 26 scored checks per site, by scoping the product as a single-command, zero-install tool.
 - **Turned about 100 review findings into a release with every critical and high defect closed**, locked in by 49 automated tests (54 today), by triaging on "does this give a user a wrong answer?" before anything cosmetic.
 - **Stopped the product recommending the wrong sales leads**, after version 1 ranked a bot-protection page as the top prospect, by deciding that unreadable pages are refused, never scored.
@@ -54,7 +54,7 @@ What I deliberately did **not** build for: in-house enterprise teams (they buy e
 
 I had no budget for formal research, so I used two sources of evidence.
 
-1. **Real usage.** I ran the product on our 16 live client websites every day and checked every finding by hand against the real site.
+1. **Real usage.** I ran and re-ran the product on our 16 live client websites and checked every finding by hand against the real site.
 2. **Three structured reviews per version**, each from one viewpoint:
    - a **first-time customer** (a marketer using it with messy real inputs),
    - a **senior developer** (does it break or give wrong answers?),
@@ -74,7 +74,7 @@ I had no budget for formal research, so I used two sources of evidence.
 
 | Version | Scope | Why |
 |---|---|---|
-| **v1** (day 1) | 24 checks, scores, lead ranking, pitch email, daily monitor | Prove the core idea on real client sites quickly |
+| **v1** (day 1) | 24 checks, scores, lead ranking, pitch email, monitor with a daily schedule (built, not switched on) | Prove the core idea on real client sites quickly |
 | **v2** | Rebuilt checks to vendor documentation, crawler roles, live crawler test, security, plain-language errors | Version 1 gave wrong answers; trust comes before features |
 | **v2.1** | Closed every critical and high finding from the second review; 49 tests | Ship-quality bar |
 | **v2.1 + API** | Local API so an n8n workflow can run it daily and email alerts | Fit into tools the agency already uses |
@@ -112,8 +112,8 @@ Full reasoning for each: [docs/decision-log.md](docs/decision-log.md).
 
 | Type | Metric | Now |
 |---|---|---|
-| **North star** | Client problems caught before the client noticed | 2 (Perplexity blocks, week 1) |
-| Input | Client sites monitored daily | 16 |
+| **North star** | Client problems caught before the client noticed | 2 (Perplexity blocks, re-run after six days) |
+| Input | Client sites in the watchlist | 16 |
 | Input | Time for a full check of all sites | 18 seconds |
 | Quality | Alerts confirmed true when checked by hand | Every alert since the retry fix; one earlier false "can't reach site" alert, from a one-off empty response, led to an automatic retry |
 | Guardrail | False alarms | 0 in the 3 monitoring runs since response time was removed from alerts |

@@ -6,13 +6,13 @@
 
 | Period | Value | Evidence |
 |---|---|---|
-| First week of monitoring | 2 | Two client sites refusing Perplexity's crawler; both confirmed by hand |
+| Re-run six days after a clean check | 2 | Two client sites refusing Perplexity's crawler; both confirmed by hand |
 
 ## Input metrics (what drives the north star)
 
 | Metric | Definition | Now | Target |
 |---|---|---|---|
-| Sites monitored | Client sites in the daily watchlist | 16 | All 22 clients (6 websites still to add) |
+| Sites monitored | Client sites in the watchlist | 16 | All 22 clients (6 websites still to add) |
 | Run time | Time for a full check of every monitored site | 18 seconds for 16 sites | Under 60 seconds at 50 sites |
 | Coverage | Scored checks per site | 26 | Add several pages per site |
 | Alert-to-fix rate | Share of alerts that lead to a fix within 7 days | Not measured yet | 50% |

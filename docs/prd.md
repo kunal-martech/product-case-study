@@ -33,13 +33,13 @@ Agency marketers can't easily tell whether search engines and AI assistants (Cha
 | 1 | As a marketer, I paste a list of sites and see which need help. | Sites typed in different ways (www, http, capitals, trailing slash) are checked once. Results sorted worst first. Each site shows a Google score and an AI-search score. |
 | 2 | As a marketer, I understand each problem without technical knowledge. | Every failed check has a plain "what to do" sentence. No error message shows code or a technical exception. |
 | 3 | As a marketer, I trust the results. | Pages behind bot protection are reported as "could not be read" and never scored. Crawler rules are read the way Google documents them. Only crawlers that affect visibility change the score. |
-| 4 | As a marketer, I'm told when something changes, and only then. | A daily run compares with the previous run; an alert fires when a site can't be reached, a check gets worse, or the score drops by 5 or more. Response time alone never alerts. |
+| 4 | As a marketer, I'm told when something changes, and only then. | Each run compares with the previous run; an alert fires when a site can't be reached, a check gets worse, or the score drops by 5 or more. Response time alone never alerts. |
 | 5 | As a salesperson, I can contact a prospect with specifics. | A pitch email built from the site's top issues, worded for the number of issues found; no pitch when nothing needs fixing. |
 | 6 | As an agency, client data stays private. | Runs on the agency's own computer; nothing is uploaded; the app refuses requests from other websites and private network addresses. |
 
 ## Requirements
 
-**Must have (shipped):** 26 scored checks across Google basics and AI search; live per-crawler test; crawler roles per vendor documentation; bot-protection detection; daily monitor with alert rules; CSV export; pitch email; plain-language messages; automated tests.
+**Must have (shipped):** 26 scored checks across Google basics and AI search; live per-crawler test; crawler roles per vendor documentation; bot-protection detection; monitor with alert rules (daily schedule built, not switched on yet); CSV export; pitch email; plain-language messages; automated tests.
 
 **Should have (shipped):** local API for automation (n8n email alerts); score history per site.
 
